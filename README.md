@@ -134,3 +134,19 @@ http://localhost:5000
 - Product reviews and ratings
 - Wishlist functionality
 - Advanced product filtering
+
+
+
+## Screenshots
+
+### Home Page
+![Home Page](Screenshots/home.png)
+
+### Products Page
+![Products](Screenshots/products.png)
+
+### Shopping Cart
+![Cart](Screenshots/cart.png)
+
+### Orders
+![Orders](Screenshots/orders.png)
