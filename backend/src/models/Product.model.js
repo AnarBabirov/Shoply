@@ -41,6 +41,12 @@ const productSchema = mongoose.Schema(
     min: 0,
     max: 5,
     default: 0
+},
+discount: {
+  type: Number,
+  min: 0,
+  max: 90,
+  default: 0
 }
   },
   { timestamps: true, collection: "products" },

@@ -30,26 +30,23 @@ export class ProductService {
     return getProduct;
   }
   async updateProduct(id, data) {
-    const update = await Product.findOneAndUpdate(
-      { _id: id },
-      {
-        $set: {
-          price: data.price,
-          stock: data.stock,
-          description: data.description,
-          rating: data.rating
-        },
-      },
-      {
-        returnDocument: "after",
-        runValidators: true,
-      },
-    );
-    if (!update) {
-      throw new Error("No product found!");
-    }
-    return update;
+  const update = await Product.findOneAndUpdate(
+    { _id: id },
+    {
+      $set: data
+    },
+    {
+      returnDocument: "after",
+      runValidators: true,
+    },
+  );
+
+  if (!update) {
+    throw new Error("No product found!");
   }
+
+  return update;
+}
   async deleteProduct(id) {
     const deleteProduct = await Product.findByIdAndDelete(id);
     if (!deleteProduct) {

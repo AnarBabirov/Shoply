@@ -17,19 +17,24 @@ export class OrderService {
         }
 
         const calculatePrice = cart.products.reduce((acc, item) => {
-            return acc + (item.product.price * item.quantity)
-        }, 0);
-        const orderProducts = cart.products.map(product =>
-        (
-            {
-                product: product.product._id,
-                quantity: product.quantity,
-                price: product.product.price,
+    const price = item.product.price;
+    const discount = item.product.discount || 0;
 
-            }
-        )
+    const discountPrice = price * (1 - discount / 100);
 
-        )
+    return acc + (discountPrice * item.quantity);
+}, 0);
+        const orderProducts = cart.products.map(item => {
+            const discount = item.product.discount || 0;
+
+            const discountPrice = item.product.price * (1 - discount / 100);
+
+            return {
+                product: item.product._id,
+                quantity: item.quantity,
+                price: Number(discountPrice.toFixed(2))
+            };
+        });
         const orderProduct = await Order.create({
             orderedBy: userid,
             products: orderProducts,
@@ -54,7 +59,12 @@ export class OrderService {
 
     }
     async getMyOrders(userid) {
-        const getMyOrders = await Order.find({ orderedBy: userid }).sort({ createdAt: -1 })
+        const getMyOrders = await Order.find({ orderedBy: userid }).sort({ createdAt: -1 }).populate({
+            path: "products",
+            populate: {
+                path: "product"
+            }
+        })
         if (getMyOrders.length === 0) {
             throw new Error("You did not order anything!")
 
@@ -86,7 +96,7 @@ export class OrderService {
         if (!order) {
             throw new Error("Order does not exist!")
         }
-        
+
         if (order.status === "completed") {
             throw new Error("You cant cancel order")
         }
@@ -96,8 +106,26 @@ export class OrderService {
 
         order.status = "cancelled";
         await order.save();
-    
+
         return order;
+    }
+    async deleteCancelledOrder(orderid, userid) {
+        const order = await Order.findOne({ _id: orderid, orderedBy: userid })
+        if (!order) {
+            throw new Error("Order does not exist!")
+        }
+
+        if (order.status !== "cancelled") {
+            throw new Error("Cant delete this order")
+        }
+
+        const deleteOrder = await Order.findOneAndDelete({ _id: orderid, orderedBy: userid })
+
+
+        return deleteOrder;
+
+
+
     }
 
 }

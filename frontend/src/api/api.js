@@ -252,7 +252,125 @@ async function createCartProduct(productid, quantity) {
 
 
 }
+async function getMyOrders() {
+    try {
+        const token=localStorage.getItem("token")
+        const response = await fetch(`${API_URL}/orders/myOrders`, {
+            method: "GET",
+            headers:{
+                Authorization:`Bearer ${token}`
+            }
+
+
+        });
+        const responseData = await response.json();
+        if (!response.ok) {
+            throw new Error(responseData.message || "No orders yet!")
+        }
+
+        return responseData;
 
 
 
-export { login, registerUser, getAllProducts, getProductsById, getMyCart, updateCartProduct,deleteCartProduct,getSumPrice,createCartProduct };
+
+
+    } catch (error) {
+        console.log(error.message);
+        throw error;
+    }
+
+}
+async function createOrder() {
+    try {
+        const token=localStorage.getItem("token")
+        const response = await fetch(`${API_URL}/orders/order`, {
+            method: "POST",
+            headers:{
+                "Content-Type":"application/json",
+                Authorization:`Bearer ${token}`
+            },
+           
+
+
+        });
+        const responseData = await response.json();
+        if (!response.ok) {
+            throw new Error(responseData.message || "Failed to create order")
+        }
+
+        return responseData;
+
+
+
+
+
+    } catch (error) {
+        console.log(error.message);
+        throw error;
+    }
+
+}
+async function cancelOrder(orderid) {
+    try {
+        const token=localStorage.getItem("token")
+        const response = await fetch(`${API_URL}/orders/${orderid}/cancel`, {
+            method: "PATCH",
+            headers:{
+                "Content-Type":"application/json",
+                Authorization:`Bearer ${token}`
+            },
+           
+
+
+        });
+        const responseData = await response.json();
+        if (!response.ok) {
+            throw new Error(responseData.message || "Failed to cancel an order")
+        }
+
+        return responseData.cancel;
+
+
+
+
+
+    } catch (error) {
+        console.log(error.message);
+        throw error;
+    }
+
+}
+async function deleteCancelledOrder(orderid) {
+    try {
+        const token=localStorage.getItem("token")
+        const response = await fetch(`${API_URL}/orders/${orderid}`, {
+            method: "DELETE",
+            headers:{
+            
+                Authorization:`Bearer ${token}`
+            },
+           
+
+
+        });
+        const responseData = await response.json();
+        if (!response.ok) {
+            throw new Error(responseData.message || "Failed to delete an order")
+        }
+
+        return responseData.deleteCancelled;
+
+
+
+
+
+    } catch (error) {
+        console.log(error.message);
+        throw error;
+    }
+
+}
+
+
+export { login, registerUser, getAllProducts, getProductsById, getMyCart,
+     updateCartProduct,deleteCartProduct,getSumPrice,createCartProduct,getMyOrders,createOrder,cancelOrder,deleteCancelledOrder};

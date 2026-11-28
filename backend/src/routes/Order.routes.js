@@ -10,4 +10,5 @@ orderRouter.get("/myOrders",AuthMiddleWare,orderController.getMyOrders);
 orderRouter.get("/:orderid",AuthMiddleWare,orderController.getOrdersById);
 orderRouter.patch( "/:orderid/status",AuthMiddleWare,AdminMiddleWare, orderController.updateStatusById);
 orderRouter.patch("/:orderid/cancel",AuthMiddleWare,orderController.cancelOrder);
+orderRouter.delete("/:orderid", AuthMiddleWare, orderController.deleteOrder);
 export default orderRouter;

@@ -93,4 +93,22 @@ export class OrderController {
         }
 
     }
+    deleteOrder = async (req, res) => {
+        const { orderid } = req.params;
+        const userid = req.user.id;
+
+        try {
+            const deleteCancelled = await this.orderService.deleteCancelledOrder(orderid, userid)
+            res.status(200).json({
+                message: "Order deleted succesfully!",
+                deleteCancelled
+            })
+        }
+        catch (error) {
+            res.status(400).send({
+                message: error.message
+            })
+        }
+
+    }
 }

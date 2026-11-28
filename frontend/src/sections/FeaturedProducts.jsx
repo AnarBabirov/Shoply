@@ -35,7 +35,7 @@ export const FeaturedProducts = () => {
       {loading && (<h2 style={{ color: "red" }}>Loading ...</h2>)}
       {error && (<h2>{error}</h2>)}
       <div className="featured-products-list">
-        {products.map(product => (
+        {products.slice(0, 9).map(product => (
           <ProductCard key={product._id} product={product} />
 
         ))}

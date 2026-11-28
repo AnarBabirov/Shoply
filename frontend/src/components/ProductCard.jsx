@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { createCartProduct } from "../api/api";
 import { useState } from "react";
 export const ProductCard = ({ product }) => {
+  const discountedPrice = product.price * (1 - product.discount / 100);
   const [add, setadd] = useState(null);
   const handleAddToCart = async () => {
     const addCart = await createCartProduct(product._id, 1);
@@ -21,7 +22,15 @@ export const ProductCard = ({ product }) => {
 
           <p>{product.description}</p>
 
-          <p className="product-price">💰 ${product.price}</p>
+          {product.discount > 0 ? (
+            <div className="product-prices">
+              <p className="old-price">${product.price}</p>
+              <p className="new-price">${discountedPrice.toFixed(2)}</p>
+              <span className="discount-badge">-{product.discount}%</span>
+            </div>
+          ) : (
+            <p className="product-price">💰 ${product.price}</p>
+          )}
 
           <p>🏷️ {product.category}</p>
 

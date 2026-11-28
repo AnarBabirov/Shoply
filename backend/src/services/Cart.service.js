@@ -44,19 +44,16 @@ export class CartService {
 
         return await cart.save();
     }
-    async getAllCarts(userid) {
-        const getAll = await Cart.findOne({ owner: userid }).populate({
-            path: "products",
-            populate: {
-                path: "product"
-            }
-        })
-        if (!getAll) {
-            throw new Error("No carts for this user ")
-        }
-        return getAll;
+async getAllCarts(userid) {
+    const getAll = await Cart.findOne({ owner: userid })
+        .populate("products.product");
 
+    if (!getAll) {
+        throw new Error("No carts for this user");
     }
+
+    return getAll;
+}
 
     async updateProductQuantity(userid, productid, quantity) {
         if (typeof quantity !== "number" || Number.isNaN(quantity) || quantity < 1) {
@@ -73,18 +70,18 @@ export class CartService {
             throw new Error("Product does not exist!");
         }
 
-        const updatedCart = await Cart.findOneAndUpdate(
-            { owner: userid, "products.product": productid },
-            {
-                $set: {
-                    "products.$.quantity": quantity,
-                },
-            },
-            {
-                returnDocument: "after",
-                runValidators: true,
-            }
-        );
+    const updatedCart = await Cart.findOneAndUpdate(
+    { owner: userid, "products.product": productid },
+    {
+        $set: {
+            "products.$.quantity": quantity,
+        },
+    },
+    {
+        returnDocument: "after",
+        runValidators: true,
+    }
+).populate("products.product");
 
         if (!updatedCart) {
             throw new Error("Product is not in the cart");
@@ -125,9 +122,14 @@ export class CartService {
         if (!productInfo) {
             throw new Error("Cart not found");
         }
-        const sumTotal = productInfo.products.reduce((acc, item) => {
-            return acc + (item.product.price * item.quantity)
-        }, 0);
+       const sumTotal = productInfo.products.reduce((acc, item) => {
+    const price = item.product.price;
+    const discount = item.product.discount || 0;
+
+    const discountedPrice = price * (1 - discount / 100);
+
+    return acc + (discountedPrice * item.quantity);
+}, 0);
 
         return sumTotal
 

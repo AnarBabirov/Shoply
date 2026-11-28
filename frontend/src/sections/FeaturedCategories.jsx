@@ -1,7 +1,9 @@
+import { NavLink } from "react-router-dom";
 import img2 from "../image/electronics.jpg";
-import image2 from "../image/image2.jpg"
+import image2 from "../image/image2.jpg";
 import image3 from "../image/image3.jpg";
 import image4 from "../image/image4.jpg";
+
 export const FeaturedCategories = () => {
   return (
     <section className="categories">
@@ -9,26 +11,29 @@ export const FeaturedCategories = () => {
         <h1>Shop by Category</h1>
         <p>Explore our wide range of products.</p>
       </div>
+
       <div className="categories-boxes">
-        <div className="category-card">
+
+        <NavLink to="/electronics" className="category-card">
           <img src={img2} alt="Electronics" />
           <h3>Electronics</h3>
-        </div>
+        </NavLink>
 
-        <div className="category-card-featured">
-          <img src={image4} alt="Fashion" />
-          <h3>Fashion</h3>
-        </div>
+        <NavLink to="/shoes" className="category-card-featured">
+          <img src={image4} alt="Shoes" />
+          <h3>Shoes</h3>
+        </NavLink>
 
-        <div className="category-card-featured">
-          <img src={image3} alt="Home & Living" />
-          <h3>Home & Living</h3>
-        </div>
+        <NavLink to="/clothing" className="category-card-featured">
+          <img src={image3} alt="Clothing" />
+          <h3>Clothing</h3>
+        </NavLink>
 
-        <div className="category-card-featured">
+        <NavLink to="/accessories" className="category-card-featured">
           <img src={image2} alt="Accessories" />
           <h3>Accessories</h3>
-        </div>
+        </NavLink>
+
       </div>
     </section>
   );
